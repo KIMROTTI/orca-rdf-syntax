@@ -1,0 +1,20 @@
+# Turtle sample: prefixes, IRIs, literals, language tags, datatypes, blank nodes
+@prefix ex:   <http://example.org/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+@base <http://example.org/> .
+
+ex:Person a owl:Class ;
+    rdfs:label "Person"@en, "Personne"@fr-CA ;
+    rdfs:comment """A human being.
+Spans two lines # not a comment""" ;
+    rdfs:subClassOf <http://xmlns.com/foaf/0.1/Agent> .
+
+ex:alice a ex:Person ;
+    ex:age "42"^^xsd:integer ;
+    ex:height 1.68 ;
+    ex:knows _:bob , [ a ex:Person ; ex:name 'Carol' ] ;
+    ex:isActive true ;
+    ex:has-part ex:part.one ;   # trailing comment
+    ex:quote "She said \"hi\"\n" .

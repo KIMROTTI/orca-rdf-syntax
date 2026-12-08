@@ -1,0 +1,4 @@
+@prefix : <http://example.org/ns#> .
+@forAll :x .
+{ ?x a :Student } => { ?x a :Person } .
+:alice :age 42 ; = :ally .

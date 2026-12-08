@@ -1,0 +1,19 @@
+# SPARQL sample: prefixes, variables, keywords, functions, filters
+PREFIX ex:   <http://example.org/ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?person ?name (COUNT(?friend) AS ?friends)
+FROM NAMED <http://example.org/graph>
+WHERE {
+  ?person a ex:Person ;
+          rdfs:label ?name .
+  OPTIONAL { ?person ex:knows ?friend . }
+  FILTER (LANG(?name) = "en" && ?age >= "18"^^xsd:integer)
+  FILTER NOT EXISTS { ?person ex:banned true }
+  BIND (STRLEN(?name) AS $len)
+}
+GROUP BY ?person ?name
+HAVING (COUNT(?friend) > 1)
+ORDER BY DESC(?friends)
+LIMIT 10

@@ -1,0 +1,11 @@
+Prefix: : <http://example.org/ns#>
+Prefix: xsd: <http://www.w3.org/2001/XMLSchema#>
+Ontology: <http://example.org/ns>
+
+Class: Student
+    SubClassOf: Person and (enrolledIn some Course)
+    Annotations: rdfs:label "Student"@en
+
+DataProperty: age
+    Characteristics: Functional
+    Range: xsd:integer

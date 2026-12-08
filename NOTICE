@@ -1,0 +1,31 @@
+RDF & OWL Syntax for Orca
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes material from stardog-rdf-grammars
+(https://github.com/stardog-union/stardog-vsc/tree/master/stardog-rdf-grammars,
+commit d984099cffeea22c028e970af6e432781a52b90a),
+Copyright 2017 Stardog Union, licensed under the Apache License, Version 2.0.
+The unmodified upstream files and their license are kept in third_party/stardog-rdf-grammars/.
+
+Changes made to the Stardog Turtle and SPARQL grammars (scripts/build-grammars.mjs,
+output in syntaxes/turtle, trig, n3 and sparql .tmLanguage.json):
+- Each grammar is self-contained: the Turtle rules are copied into SPARQL and TriG
+  instead of including source.turtle, and the include of source.srs
+  (Stardog Rules) is removed together with the rule:content rule.
+- Prefixed names accept hyphens, dots, percent escapes and backslash escapes
+  (ex:has-part, ex:part.one); blank node labels (_:b0) get their own scope.
+- New rules: datatype marker ^^, language tags with subtags (@en-GB),
+  SPARQL-style PREFIX/BASE without @, the GRAPH keyword (TriG, SPARQL).
+- "a" is matched without needing spaces on both sides; numbers and booleans no
+  longer match inside names.
+- String escapes follow the Turtle grammar (\t \n \" \uXXXX ...); backtick
+  strings are removed.
+- SPARQL: variables use variable.parameter (was constant.variable); keyword list
+  updated (UNDEF, DATA, INTO, LATERAL, ...); functions only match before "(";
+  operators use keyword.operator and "<" / ">" only as comparison between spaces.
+- Scope names: @prefix/@base use keyword.other.directive, "a" keyword.control.a,
+  booleans constant.language.boolean, language tags constant.language.language-tag.
+
+The Notation3 additions and the RDF/XML, OWL, OWL Functional Syntax and
+OWL Manchester Syntax grammars, the language configurations, tests and samples
+are original to this plugin.

@@ -1,0 +1,13 @@
+# OWL Functional Syntax saved as .owl (first line is not '<')
+Prefix(:=<http://example.org/ns#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Ontology(<http://example.org/ns>
+  Declaration(Class(:Person))
+  Declaration(DataProperty(:age))
+  SubClassOf(:Student :Person)
+  AnnotationAssertion(rdfs:label :Person "Person"@en)
+  DataPropertyRange(:age xsd:integer)
+  ClassAssertion(:Person :alice)
+  DataPropertyAssertion(:age :alice "42"^^xsd:integer)
+)

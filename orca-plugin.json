@@ -1,0 +1,23 @@
+{
+  "$schema": "https://orca.dev/schemas/orca-plugin.schema.json",
+  "manifestVersion": 2,
+  "execution": "data",
+  "id": "rdf-syntax",
+  "name": "RDF & OWL Syntax",
+  "version": "0.1.0",
+  "description": "Syntax highlighting for Turtle, TriG, N-Triples, N-Quads, Notation3, SPARQL, RDF/XML and OWL (RDF/XML, Functional and Manchester syntax).",
+  "license": "Apache-2.0",
+  "engines": { "orca": ">=1.4.246" },
+  "contributes": {
+    "syntaxes": [
+      { "id": "turtle", "title": "Turtle", "scopeName": "source.turtle", "path": "syntaxes/turtle.tmLanguage.json", "configuration": "language/hash-comment.json", "extensions": [".ttl", ".turtle", ".nt", ".nq"] },
+      { "id": "trig", "title": "TriG", "scopeName": "source.trig", "path": "syntaxes/trig.tmLanguage.json", "configuration": "language/hash-comment.json", "extensions": [".trig"] },
+      { "id": "n3", "title": "Notation3", "scopeName": "source.n3", "path": "syntaxes/n3.tmLanguage.json", "configuration": "language/hash-comment.json", "extensions": [".n3"] },
+      { "id": "sparql", "title": "SPARQL", "scopeName": "source.sparql", "path": "syntaxes/sparql.tmLanguage.json", "configuration": "language/hash-comment.json", "extensions": [".rq", ".sparql", ".sq", ".ru"] },
+      { "id": "rdf-xml", "title": "RDF/XML", "scopeName": "text.xml.rdf", "path": "syntaxes/rdf-xml.tmLanguage.json", "configuration": "language/xml.json", "extensions": [".rdf", ".owx"] },
+      { "id": "owl", "title": "OWL", "scopeName": "text.xml.owl", "path": "syntaxes/owl.tmLanguage.json", "configuration": "language/xml.json", "extensions": [".owl"] },
+      { "id": "owl-functional", "title": "OWL Functional Syntax", "scopeName": "source.owl-functional", "path": "syntaxes/owl-functional.tmLanguage.json", "configuration": "language/hash-comment.json", "extensions": [".ofn"] },
+      { "id": "owl-manchester", "title": "OWL Manchester Syntax", "scopeName": "source.owl-manchester", "path": "syntaxes/owl-manchester.tmLanguage.json", "configuration": "language/hash-comment.json", "extensions": [".omn"] }
+    ]
+  }
+}
