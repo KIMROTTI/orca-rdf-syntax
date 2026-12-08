@@ -1,4 +1,4 @@
-# RDF & OWL Syntax for Orca
+# RDF, OWL & SPARQL Syntax for Orca
 
 Syntax highlighting for ontology and RDF files in the Orca editor. Content only
 (`execution: data`): it runs no code and needs no approval.
@@ -12,7 +12,7 @@ orca plugin install KIMROTTI/orca-rdf-syntax
 ```
 
 Orca installs the newest `vX.Y.Z` tag. Pin a version with
-`orca plugin install KIMROTTI/orca-rdf-syntax@v0.1.0`.
+`orca plugin install KIMROTTI/orca-rdf-syntax@v0.1.1`.
 
 ## Supported extensions
 
