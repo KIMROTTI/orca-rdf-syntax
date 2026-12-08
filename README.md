@@ -5,6 +5,12 @@ Syntax highlighting for ontology and RDF files in the Orca editor. Content only
 
 Plugin id: `kimrotti.rdf-syntax`
 
+| Without the plugin | With the plugin |
+| --- | --- |
+| ![Turtle file in Orca without the plugin: plain text](docs/before.png) | ![The same Turtle file with the plugin: highlighted](docs/after.png) |
+
+`samples/sample.ttl` in Orca's default dark theme, before and after installing.
+
 ## Install
 
 ```sh
