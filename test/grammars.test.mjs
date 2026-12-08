@@ -194,3 +194,25 @@ test('.owl: Functional after blank lines, Manchester, and XML stays XML', { skip
   const x = await tokenize('text.xml.owl', '<rdf:RDF>\n<!--\nPrefix(:=<http://e/#>)\n-->\n<owl:Class rdf:about="#A"/>')
   expectScope(x, 'Class', 'entity.name.tag.localname')
 })
+
+test('numbers: forms still match, names do not', { skip }, async () => {
+  for (const n of ['12', '1.5', '1.', '.5', '1e10', '-1.2E-3', '+7']) {
+    expectScope(await tokenize('source.turtle', `ex:s ex:p ${n} .`), n, 'constant.numeric')
+  }
+  for (const w of ['1x', 'ex1']) expectNotScope(await tokenize('source.turtle', `ex:s ex:p ${w} .`), w, 'constant.numeric')
+})
+
+// The numeric rule once backtracked quadratically: a run of n digits followed by a letter,
+// ":" or "-" took O(n²) per search (about 87 ms for 3,000 digits, 26 s for a 900 KB file).
+test('long digit runs tokenize in linear time (no ReDoS)', { skip }, async () => {
+  const line = ('1'.repeat(3000) + 'x ').repeat(20) + '1'.repeat(3000) + ': ' + '1'.repeat(3000) + '-'
+  const scopes = ['source.turtle', 'source.trig', 'source.n3', 'source.sparql', 'source.owl-functional', 'source.owl-manchester', 'text.xml.owl']
+  for (const scope of scopes) {
+    const source = scope === 'text.xml.owl' ? 'Prefix(:=<http://e/#>)\n' + line : line
+    await tokenize(scope, 'warm up')
+    const start = performance.now()
+    await tokenize(scope, Array(10).fill(source).join('\n'))
+    const ms = performance.now() - start
+    assert.ok(ms < 1000, `${scope}: ${Math.round(ms)} ms for 10 lines of long digit runs (limit 1000 ms)`)
+  }
+})

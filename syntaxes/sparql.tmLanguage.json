@@ -196,7 +196,7 @@
     },
     "numeric": {
       "name": "constant.numeric.sparql",
-      "match": "(?<![\\w:.-])[+-]?(?:\\d+\\.?\\d*(?:[eE][+-]?\\d+)?|\\.\\d+(?:[eE][+-]?\\d+)?)(?![\\w:-])"
+      "match": "(?<![\\w:.-])[+-]?(?:\\d++(?:\\.\\d*+)?|\\.\\d++)(?:[eE][+-]?\\d++)?+(?![\\w:-])"
     },
     "boolean": {
       "name": "constant.language.boolean.sparql",

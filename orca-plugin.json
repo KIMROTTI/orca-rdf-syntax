@@ -5,7 +5,7 @@
   "id": "rdf-syntax",
   "publisher": "kimrotti",
   "name": "RDF, OWL & SPARQL Syntax",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Syntax highlighting for Turtle, TriG, N-Triples, N-Quads, Notation3, SPARQL, RDF/XML and OWL (RDF/XML, Functional and Manchester syntax).",
   "license": "Apache-2.0",
   "repository": "https://github.com/KIMROTTI/orca-rdf-syntax",

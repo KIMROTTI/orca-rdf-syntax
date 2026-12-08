@@ -517,7 +517,7 @@
     },
     "ofn-numeric": {
       "name": "constant.numeric.owl",
-      "match": "(?<![\\w:.-])[+-]?(?:\\d+\\.?\\d*(?:[eE][+-]?\\d+)?|\\.\\d+(?:[eE][+-]?\\d+)?)(?![\\w:-])"
+      "match": "(?<![\\w:.-])[+-]?(?:\\d++(?:\\.\\d*+)?|\\.\\d++)(?:[eE][+-]?\\d++)?+(?![\\w:-])"
     },
     "ofn-boolean": {
       "name": "constant.language.boolean.owl",

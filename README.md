@@ -18,7 +18,8 @@ orca plugin install KIMROTTI/orca-rdf-syntax
 ```
 
 Orca installs the newest `vX.Y.Z` tag. Pin a version with
-`orca plugin install KIMROTTI/orca-rdf-syntax@v0.1.1`.
+`orca plugin install KIMROTTI/orca-rdf-syntax@v0.1.2`.
+Installing from a local folder copies the whole folder, `node_modules/` included: delete it first.
 
 ## Supported extensions
 
@@ -50,6 +51,8 @@ XML. Lines inside an XML tag, comment or CDATA never switch it. For files that a
 always Functional or Manchester, `.ofn` / `.omn` are exact.
 
 ## Develop
+
+In a WSL terminal managed by Orca the command is `orca-ide` instead of `orca`.
 
 ```sh
 node scripts/build-grammars.mjs   # regenerate syntaxes/ after editing the script

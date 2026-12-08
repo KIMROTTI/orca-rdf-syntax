@@ -187,7 +187,7 @@
     },
     "numeric": {
       "name": "constant.numeric.n3",
-      "match": "(?<![\\w:.-])[+-]?(?:\\d+\\.?\\d*(?:[eE][+-]?\\d+)?|\\.\\d+(?:[eE][+-]?\\d+)?)(?![\\w:-])"
+      "match": "(?<![\\w:.-])[+-]?(?:\\d++(?:\\.\\d*+)?|\\.\\d++)(?:[eE][+-]?\\d++)?+(?![\\w:-])"
     },
     "boolean": {
       "name": "constant.language.boolean.n3",

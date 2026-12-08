@@ -79,9 +79,10 @@ function turtleRepository(s) {
       name: `constant.character.escape.${s}`,
       match: '\\\\(?:u\\h{4}|U\\h{8}|[tbnrf"\'\\\\])',
     },
+    // Possessive quantifiers: no backtracking, so a long digit run followed by a letter stays linear (ReDoS).
     numeric: {
       name: `constant.numeric.${s}`,
-      match: '(?<![\\w:.-])[+-]?(?:\\d+\\.?\\d*(?:[eE][+-]?\\d+)?|\\.\\d+(?:[eE][+-]?\\d+)?)(?![\\w:-])',
+      match: '(?<![\\w:.-])[+-]?(?:\\d++(?:\\.\\d*+)?|\\.\\d++)(?:[eE][+-]?\\d++)?+(?![\\w:-])',
     },
     boolean: {
       name: `constant.language.boolean.${s}`,
