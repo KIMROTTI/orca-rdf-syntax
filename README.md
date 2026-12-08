@@ -3,6 +3,19 @@
 Syntax highlighting for ontology and RDF files in the Orca editor. Content only
 (`execution: data`): it runs no code and needs no approval.
 
+Plugin id: `kimrotti.rdf-syntax`
+
+## Install
+
+```sh
+orca plugin install KIMROTTI/orca-rdf-syntax
+```
+
+Orca installs the newest `vX.Y.Z` tag. Pin a version with
+`orca plugin install KIMROTTI/orca-rdf-syntax@v0.1.0`.
+
+## Supported extensions
+
 | Language | Extensions | Grammar |
 | --- | --- | --- |
 | Turtle (also N-Triples, N-Quads) | `.ttl` `.turtle` `.nt` `.nq` | Stardog, modified |
